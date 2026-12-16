@@ -1,0 +1,70 @@
+name: Test build (branches)
+
+on:
+  push:
+    branches-ignore: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-java@v5
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: 'gradle'
+
+      - name: Set up native build cache
+        uses: ./.github/actions/native-cache
+
+      - name: Provision Gradle Wrapper JAR
+        run: |
+          GRADLE_VERSION=$(grep -oP '(?<=gradle-)[0-9]+\.[0-9]+(\.[0-9]+)?(?=-bin\.zip)' gradle/wrapper/gradle-wrapper.properties)
+          cp gradle/wrapper/gradle-wrapper.properties /tmp/gradle-wrapper.properties.bak
+          curl -fL -o /tmp/gradle-bin.zip "https://services.gradle.org/distributions/gradle-${GRADLE_VERSION}-bin.zip"
+          unzip -q /tmp/gradle-bin.zip -d /tmp/gradle-dist
+          "/tmp/gradle-dist/gradle-${GRADLE_VERSION}/bin/gradle" wrapper --gradle-version "$GRADLE_VERSION" --distribution-type bin
+          cp /tmp/gradle-wrapper.properties.bak gradle/wrapper/gradle-wrapper.properties
+          chmod +x gradlew
+
+      - name: Build debug APK (arm64)
+        id: build
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          ./gradlew --no-daemon --console=plain assembleGithubDebug -PonlyAbi=arm64-v8a 2>&1 | tee build.log
+
+      - name: Save the build result to the build-log branch
+        if: always()
+        run: |
+          {
+            echo "commit: ${GITHUB_SHA}"
+            echo "workflow: test-build"
+            echo "result: ${{ steps.build.outcome }}"
+            echo "----- errors -----"
+            grep -E '^e: |FAILED|error:' build.log 2>/dev/null | sed -E 's#file:///home/runner/work/[^/]+/[^/]+/##' | sort -u | head -60 || true
+            echo "----- tail -----"
+            tail -40 build.log 2>/dev/null || true
+          } > "$RUNNER_TEMP/build-result.txt"
+          REMOTE="$(git remote get-url origin)"
+          AUTHHDR="$(git config --get http.https://github.com/.extraheader || true)"
+          D="$(mktemp -d)"; cp "$RUNNER_TEMP/build-result.txt" "$D/build-result.txt"
+          (cd "$D" && git init -q && git config user.name build-bot && git config user.email build-bot@users.noreply.github.com \
+            && git add build-result.txt && git commit -q -m "Build result for ${GITHUB_SHA}" \
+            && { [ -n "$AUTHHDR" ] && git config http.https://github.com/.extraheader "$AUTHHDR"; true; } \
+            && git push -f "$REMOTE" HEAD:refs/heads/build-log)
+
+      - name: Stop here if the build failed
+        if: steps.build.outcome == 'failure'
+        run: exit 1
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Misbar-test-arm64
+          path: app/build/outputs/apk/github/debug/*.apk
+          if-no-files-found: error
