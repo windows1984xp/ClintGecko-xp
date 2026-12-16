@@ -409,7 +409,7 @@ internal fun AddressBarRow(
                     }
                 }
                 ToolbarButton.PROFILE -> {
-                    if (!isIncognito) ProfileToolbarButton(activity)
+                    
                 }
                 ToolbarButton.TAB_COUNT -> {
                     Box(

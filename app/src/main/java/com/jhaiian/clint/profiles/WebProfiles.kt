@@ -15,7 +15,7 @@ object WebProfiles {
 
     private val tabProfiles = ConcurrentHashMap<String, String>()
 
-    fun isSupported(): Boolean = true
+    fun isSupported(): Boolean = false
 
     fun resolve(context: Context, requestedId: String?): String {
         if (requestedId.isNullOrEmpty() || requestedId == DEFAULT_ID) return DEFAULT_ID

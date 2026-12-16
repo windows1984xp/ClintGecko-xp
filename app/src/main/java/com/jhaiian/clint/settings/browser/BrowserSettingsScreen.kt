@@ -126,8 +126,6 @@ fun BrowserSettingsScreen(
             SettingsRow(BrowserSettings.TRANSLATIONS, onClick = onTranslationsRowClicked)
             SettingsRow(BrowserSettings.FIND_IN_PAGE, onClick = onFindInPageRowClicked)
             SettingsRow(BrowserSettings.EXTENSIONS, onClick = onExtensionsRowClicked)
-            SettingsRow(BrowserSettings.PROFILES, onClick = onProfilesRowClicked)
-            SettingsRow(BrowserSettings.SHORTCUT_MANAGER, onClick = onShortcutManagerRowClicked)
         }
 
         SettingsGroup(BrowserSettings.PROTECTION) {

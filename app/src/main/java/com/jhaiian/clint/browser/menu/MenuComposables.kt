@@ -277,20 +277,11 @@ private fun menuEntryFor(
     return when (item) {
         CustomizableMenuItem.NEW_TAB -> MenuEntryUi(item, item.icon(), label, onClick = actions.onNewTab)
         CustomizableMenuItem.NEW_INCOGNITO_TAB -> MenuEntryUi(item, item.icon(), label, onClick = actions.onIncognito)
-        CustomizableMenuItem.NEW_PROFILE_TAB -> if (WebProfiles.isSupported()) {
-            MenuEntryUi(item, item.icon(), label, onClick = actions.onNewProfileTab, onLongClick = actions.onOpenProfiles)
-        } else null
         CustomizableMenuItem.SHARE -> MenuEntryUi(item, item.icon(), label, enabled = snapshot.isWebPage, onClick = actions.onShare)
         CustomizableMenuItem.OPEN_IN_APP -> MenuEntryUi(
             item, item.icon(), snapshot.page.openInAppLabel ?: label,
             enabled = snapshot.page.openInAppEnabled,
             onClick = actions.onOpenInApp
-        )
-        CustomizableMenuItem.CREATE_SHORTCUT -> MenuEntryUi(
-            item, item.icon(), label,
-            enabled = snapshot.canCreateShortcut,
-            onClick = actions.onCreateShortcut,
-            onLongClick = actions.onOpenShortcutManager
         )
         CustomizableMenuItem.CREATE_FAVORITE -> MenuEntryUi(
             item, item.icon(), label,
