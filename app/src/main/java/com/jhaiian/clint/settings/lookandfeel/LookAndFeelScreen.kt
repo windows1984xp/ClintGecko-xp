@@ -154,13 +154,6 @@ fun LookAndFeelScreen(
                 summary = if (intensityEnabled) stringResource(state.intensity.labelRes) else stringResource(R.string.pref_surface_intensity_disabled_summary),
                 enabled = intensityEnabled
             )
-            RowDivider(colors.divider)
-            SettingsRow(
-                LookAndFeelSettings.APP_ICON,
-                onClick = { state.openDialog = LookAndFeelDialog.APP_ICON },
-                summary = stringResource(state.appIcon.titleRes),
-                trailing = { AppIconPreview(state.appIcon, 28.dp) }
-            )
         }
         DarkReaderColorHint(colors)
 

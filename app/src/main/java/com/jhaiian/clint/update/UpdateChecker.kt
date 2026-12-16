@@ -27,6 +27,8 @@ import java.io.File
 import java.io.IOException
 import java.util.zip.ZipFile
 
+private const val OFFLINE_UPDATES = true
+
 object UpdateChecker {
 
     private const val STABLE_URL =
@@ -82,6 +84,8 @@ object UpdateChecker {
     }
 
     fun check(activity: Activity, isBeta: Boolean, silent: Boolean) {
+        // Misbar does not check the original author's servers for updates.
+        if (OFFLINE_UPDATES) return
         scopeFor(activity).launch {
             try {
                 val (json, isSelectedBeta) = withContext(Dispatchers.IO) {

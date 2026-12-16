@@ -44,11 +44,10 @@ fun MainSettingsScreen(
 ) {
     SettingsScreenScaffold {
         SettingsSearchPill(onClick = onSearchClick)
-        SupportClintCard(onClick = { onDestinationClick(SettingsDestination.SUPPORT_CLINT) })
         SettingsListGroup.entries.forEach { group ->
             group.label?.let { SettingsSectionLabel(stringResource(it)) }
             MainSettingsGroup(
-                destinations = SettingsDestination.entries.filter { it.group == group },
+                destinations = SettingsDestination.entries.filter { it.group == group && it != SettingsDestination.UPDATES },
                 versionName = versionName,
                 selected = selected,
                 onDestinationClick = onDestinationClick

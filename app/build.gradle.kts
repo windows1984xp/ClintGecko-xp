@@ -36,11 +36,11 @@ android {
     ndkVersion = "27.2.12479018"
 
     defaultConfig {
-        applicationId = "com.jhaiian.clint.gecko"
+        applicationId = "app.misbar"
         minSdk = 26
         targetSdk = 37
-        versionCode = 11
-        versionName = "1.0.9"
+        versionCode = 10000
+        versionName = "1.0.0"
 
         externalNativeBuild {
             cmake {

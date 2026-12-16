@@ -105,7 +105,7 @@ object LookAndFeelSettings {
     val POPUP_EXTENSIONS_FIRST = SettingSpec(R.string.pref_popup_extensions_first_title, Icons.Filled.Extension, R.string.pref_popup_extensions_first_summary)
 
     val LANGUAGE = SettingsGroupSpec(R.string.pref_category_language, APP_LANGUAGE)
-    val APPEARANCE = SettingsGroupSpec(R.string.pref_category_appearance, THEME, ACCENT, CUSTOM_THEMES, SURFACE_INTENSITY, APP_ICON)
+    val APPEARANCE = SettingsGroupSpec(R.string.pref_category_appearance, THEME, ACCENT, CUSTOM_THEMES, SURFACE_INTENSITY)
     val ADDRESS_BAR = SettingsGroupSpec(
         R.string.pref_category_address_bar,
         ADDRESS_BAR_POSITION, SCROLL_HIDE_MODE, SHOW_HOME_BUTTON, HOME_BUTTON_RIGHT, STRIP_URL_SCHEME, TOOLBAR_CUSTOMIZATION
