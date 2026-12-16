@@ -3222,4 +3222,7 @@
     <string name="grabber_min_size_any">कोई भी आकार</string>
     <string name="grabber_min_size_hint">जिन फ़ाइलों का आकार पता नहीं है, वे हमेशा दिखती रहती हैं।</string>
     <string name="grabber_no_match_filters_hint">और फ़ाइल प्रकार चालू करें, खोज हटा दें या फ़िल्टर बदलें।</string>
+    <string name="media_capture_download_external">Download with external manager</string>
+    <string name="media_capture_external_chooser">Download with…</string>
+    <string name="media_capture_external_missing">No download manager found. Install 1DM or ADM.</string>
 </resources>

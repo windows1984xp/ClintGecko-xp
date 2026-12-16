@@ -3231,4 +3231,7 @@
     <string name="grabber_min_size_any">Anumang laki</string>
     <string name="grabber_min_size_hint">Laging makikita ang mga file na hindi alam ang laki.</string>
     <string name="grabber_no_match_filters_hint">I-on ang iba pang uri ng file, i-clear ang hinahanap, o ayusin ang mga filter.</string>
+    <string name="media_capture_download_external">Download with external manager</string>
+    <string name="media_capture_external_chooser">Download with…</string>
+    <string name="media_capture_external_missing">No download manager found. Install 1DM or ADM.</string>
 </resources>

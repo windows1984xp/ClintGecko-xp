@@ -27,6 +27,11 @@
     <queries>
         <package android:name="com.jhaiian.lucky" />
         <package android:name="com.jhaiian.lucky.debug" />
+        <package android:name="idm.internet.download.manager.plus" />
+        <package android:name="idm.internet.download.manager" />
+        <package android:name="idm.internet.download.manager.adm.lite" />
+        <package android:name="com.dv.adm.pay" />
+        <package android:name="com.dv.adm" />
         <intent>
             <action android:name="android.intent.action.VIEW" />
             <category android:name="android.intent.category.BROWSABLE" />

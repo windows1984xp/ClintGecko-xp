@@ -3128,4 +3128,7 @@
     <string name="grabber_min_size_any">不限大小</string>
     <string name="grabber_min_size_hint">大小未知的文件始终会显示。</string>
     <string name="grabber_no_match_filters_hint">开启更多文件类型、清除搜索内容或调整筛选条件。</string>
+    <string name="media_capture_download_external">Download with external manager</string>
+    <string name="media_capture_external_chooser">Download with…</string>
+    <string name="media_capture_external_missing">No download manager found. Install 1DM or ADM.</string>
 </resources>

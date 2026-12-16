@@ -223,6 +223,7 @@ internal fun MediaCaptureRow(
     onLongClick: () -> Unit = {},
     onPreview: (() -> Unit)? = null,
     onPlayWithLucky: (() -> Unit)? = null,
+    onExternalDownload: (() -> Unit)? = null,
     onDownload: (Long?, String?) -> Unit
 ) {
     val colors = LocalClintColors.current
@@ -359,6 +360,12 @@ internal fun MediaCaptureRow(
                 ListMenuItem(Icons.Filled.Download, stringResource(R.string.media_capture_download), checked = false) {
                     menuExpanded = false
                     onDownload(optionBytes, estimate?.containerExtension)
+                }
+                if (onExternalDownload != null) {
+                    ListMenuItem(Icons.Filled.Download, stringResource(R.string.media_capture_download_external), checked = false) {
+                        menuExpanded = false
+                        onExternalDownload()
+                    }
                 }
                 if (audio != null) {
                     ListMenuItem(Icons.Filled.ContentCopy, stringResource(R.string.media_capture_menu_copy_audio_link), checked = false) {

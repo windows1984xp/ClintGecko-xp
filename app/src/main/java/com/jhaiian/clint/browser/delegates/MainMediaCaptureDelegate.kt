@@ -43,6 +43,7 @@ import com.jhaiian.clint.browser.webview.ClintGecko
 import com.jhaiian.clint.browser.webview.TabMediaControl
 import com.jhaiian.clint.downloads.resolveDownloadConflict
 import com.jhaiian.clint.lucky.LuckyHandoff
+import com.jhaiian.clint.mediacapture.ExternalDownloader
 import com.jhaiian.clint.profiles.WebProfiles
 import com.jhaiian.clint.util.get
 import com.jhaiian.clint.util.copyToClipboard
@@ -76,6 +77,9 @@ internal fun MainActivity.mountMediaCaptureDialog() {
                 onPlayWithLucky = { media, audio ->
                     tabManager.activeTab?.webView?.evaluateJavascript(TabMediaControl.PAUSE_SCRIPT, null)
                     LuckyHandoff.playMedia(this, media, audio, pageTitle)
+                },
+                onExternalDownload = { media ->
+                    ExternalDownloader.send(this, media, pageTitle)
                 },
                 onGetYtdlnis = {
                     overlayContent = null

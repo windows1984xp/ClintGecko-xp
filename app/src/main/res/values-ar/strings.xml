@@ -3283,4 +3283,7 @@
     <string name="grabber_min_size_any">أي حجم</string>
     <string name="grabber_min_size_hint">تبقى الملفات ذات الحجم غير المعروف ظاهرة دائمًا.</string>
     <string name="grabber_no_match_filters_hint">فعّل المزيد من أنواع الملفات أو امسح البحث أو عدّل عوامل التصفية.</string>
+    <string name="media_capture_download_external">تنزيل بمدير تنزيل خارجي</string>
+    <string name="media_capture_external_chooser">تنزيل باستخدام…</string>
+    <string name="media_capture_external_missing">لا يوجد مدير تنزيل. ثبّت 1DM أو ADM.</string>
 </resources>

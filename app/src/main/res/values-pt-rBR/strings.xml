@@ -3226,4 +3226,7 @@
     <string name="grabber_min_size_any">Qualquer tamanho</string>
     <string name="grabber_min_size_hint">Arquivos de tamanho desconhecido continuam sempre visíveis.</string>
     <string name="grabber_no_match_filters_hint">Ative mais tipos de arquivo, limpe a pesquisa ou ajuste os filtros.</string>
+    <string name="media_capture_download_external">Download with external manager</string>
+    <string name="media_capture_external_chooser">Download with…</string>
+    <string name="media_capture_external_missing">No download manager found. Install 1DM or ADM.</string>
 </resources>

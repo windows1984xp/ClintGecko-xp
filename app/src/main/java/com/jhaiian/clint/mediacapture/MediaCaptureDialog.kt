@@ -69,7 +69,8 @@ fun MediaCaptureDialog(
     onDownloadSelected: (List<MediaCaptureEntry>, List<DetectedMedia>) -> Unit,
     isYouTube: Boolean = false,
     onGetYtdlnis: () -> Unit = {},
-    onPlayWithLucky: ((DetectedMedia, DetectedMedia?) -> Unit)? = null
+    onPlayWithLucky: ((DetectedMedia, DetectedMedia?) -> Unit)? = null,
+    onExternalDownload: ((DetectedMedia) -> Unit)? = null
 ) {
     val colors = LocalClintColors.current
     val context = LocalContext.current
@@ -230,7 +231,8 @@ fun MediaCaptureDialog(
                                 onToggleSelect = { toggle(option.key) },
                                 onLongClick = { longPress(option.key) },
                                 onPreview = { onPreviewMediaStarted(); VideoPreviewActivity.start(context, tabId, media.id, option.audio?.id) },
-                                onPlayWithLucky = onPlayWithLucky?.let { play -> { play(media, option.audio) } }
+                                onPlayWithLucky = onPlayWithLucky?.let { play -> { play(media, option.audio) } },
+                                onExternalDownload = onExternalDownload?.let { send -> { send(media) } }
                             ) { estimatedBytes, containerExt -> onDownload(media, option.audio, detectedItems, estimatedBytes, containerExt) }
                         }
                     }

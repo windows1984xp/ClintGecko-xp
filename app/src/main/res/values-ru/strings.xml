@@ -3302,4 +3302,7 @@
     <string name="grabber_min_size_any">Любой размер</string>
     <string name="grabber_min_size_hint">Файлы с неизвестным размером всегда остаются в списке.</string>
     <string name="grabber_no_match_filters_hint">Включите другие типы файлов, очистите поиск или измените фильтры.</string>
+    <string name="media_capture_download_external">Download with external manager</string>
+    <string name="media_capture_external_chooser">Download with…</string>
+    <string name="media_capture_external_missing">No download manager found. Install 1DM or ADM.</string>
 </resources>

@@ -3128,4 +3128,7 @@
     <string name="grabber_min_size_any">Mọi kích thước</string>
     <string name="grabber_min_size_hint">Các tệp chưa rõ kích thước luôn được hiển thị.</string>
     <string name="grabber_no_match_filters_hint">Hãy bật thêm loại tệp, xóa nội dung tìm kiếm hoặc điều chỉnh bộ lọc.</string>
+    <string name="media_capture_download_external">Download with external manager</string>
+    <string name="media_capture_external_chooser">Download with…</string>
+    <string name="media_capture_external_missing">No download manager found. Install 1DM or ADM.</string>
 </resources>
