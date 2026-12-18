@@ -1,0 +1,35 @@
+commit: 501d0fc5724b09f8c0c7a0b8f33906fd2b1157f8
+workflow: release
+result: success
+----- errors -----
+----- tail -----
+> Task :app:mergeGithubReleaseStartupProfile
+> Task :app:mergeGithubReleaseResources
+> Task :app:compileGithubReleaseKotlin
+> Task :app:stripGithubReleaseDebugSymbols
+> Task :app:mergeExtDexGithubRelease
+> Task :app:processGithubReleaseResources
+> Task :app:mergeGithubReleaseArtProfile
+> Task :app:extractGithubReleaseNativeSymbolTables
+> Task :app:mergeGithubReleaseNativeDebugMetadata
+> Task :app:extractGithubReleaseVersionControlInfo
+> Task :app:optimizeGithubReleaseResources
+> Task :app:validateSigningGithubRelease
+> Task :app:writeGithubReleaseAppMetadata
+> Task :app:writeGithubReleaseSigningConfigVersions
+> Task :app:mergeGithubReleaseAssets
+> Task :app:compressGithubReleaseAssets
+> Task :app:compressGithubReleaseJavaRes
+> Task :app:mergeGithubReleaseJavaResource
+> Task :app:compileGithubReleaseJavaWithJavac
+> Task :app:dexBuilderGithubRelease
+> Task :app:mergeGithubReleaseGlobalSynthetics
+> Task :app:mergeDexGithubRelease
+> Task :app:compileGithubReleaseArtProfile
+> Task :app:packageGithubRelease
+> Task :app:assembleGithubRelease
+> Task :app:createGithubReleaseApkListingFileRedirect
+
+BUILD SUCCESSFUL in 6m 24s
+46 actionable tasks: 46 executed
+Configuration cache entry stored.
